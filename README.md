@@ -183,100 +183,122 @@ They can add **extra features dynamically** (Quizzes, Certification, Mentoring).
 
 ---
 # EXERCISE 2 – Mini Project
-🏠 SMART HOME SYSTEM
 
+## 🏠 SMART HOME SYSTEM  
 (Problem Statement Number: 4)
 
-Use Case Overview
-The Smart Home System is a console-based application designed to simulate a smart home environment. It enables users to control various smart devices through a central hub. The system supports managing devices (lights, thermostats, door locks), scheduling their operations, and automating tasks based on predefined triggers.
+---
 
-Functionalities
-Device Management: Add, remove, and control devices (Lights, Thermostats, Door Locks).
+### 📌 Use Case Overview  
 
-Scheduling: Set activation/deactivation schedules for devices.
+The **Smart Home System** is a console-based application designed to simulate a smart home environment.  
+It enables users to control various smart devices through a **central hub**.  
 
-Automation: Create triggers based on conditions to automate device actions.
+The system supports:  
+* Managing devices (Lights, Thermostats, Door Locks).  
+* Scheduling their operations.  
+* Automating tasks based on predefined triggers.  
 
-Device Status: View the current status of all devices.
+---
 
-🏛️ Architectural Excellence & Design Decisions
-This project was built with a strong emphasis on creating clean, scalable, and maintainable code. The following principles and patterns were key to the architecture.
+### ⚙️ Functionalities  
 
-🧩 Design Patterns Used
-1. Factory Method Pattern (Creational)
-Purpose: To create instances of various device types without specifying their exact classes. This pattern provides a way to instantiate objects based on type.
+* **Device Management**: Add, remove, and control devices (Lights, Thermostats, Door Locks).  
+* **Scheduling**: Set activation/deactivation schedules for devices.  
+* **Automation**: Create triggers based on conditions to automate device actions.  
+* **Device Status**: View the current status of all devices.  
 
-Relation to Use Case: Facilitates the creation of devices (Lights, Thermostats, Door Locks) dynamically based on user input.
+---
 
-Classes Involved: DeviceFactory is the factory class responsible for creating instances of different device types.
+## 🏛️ Architectural Excellence & Design Decisions  
 
-2. Proxy Pattern (Structural)
-Purpose: To control access to the real devices and manage interactions. The proxy class wraps the real device and provides additional functionality like logging.
+This project was built with a strong emphasis on creating **clean, scalable, and maintainable code**.  
+The following **principles and patterns** were key to the architecture.  
 
-Relation to Use Case: Ensures controlled access and adds logging for device interactions.
+---
 
-Classes Involved: DeviceProxy provides access control and logging for the real devices.
+## 🧩 Design Patterns Used  
 
-3. Observer Pattern (Behavioral)
-Purpose: To create a one-to-many dependency between objects. This pattern allows the Smart Home Hub (Subject) to manage a list of registered devices (Observers).
+### 1. Factory Method Pattern (Creational)  
+**Purpose:** To create instances of various device types without specifying their exact classes.  
+This pattern provides a way to instantiate objects based on type.  
 
-Relation to Use Case: Allows devices to be dynamically added or removed from the central hub's management list.
+**Relation to Use Case:** Facilitates the creation of devices (Lights, Thermostats, Door Locks) dynamically based on user input.  
 
-Classes Involved: Subject (manages observers), Observer (interface for updates), and Device (implements Observer).
+**Classes Involved:** `DeviceFactory` is the factory class responsible for creating instances of different device types.  
 
-4. Command Pattern (Implicit Behavioral)
-Purpose: To encapsulate a request as an object, allowing it to be executed at a later time or triggered by conditions.
+---
 
-Relation to Use Case: Encapsulates scheduling and trigger actions, making it easier to manage device commands.
+### 2. Proxy Pattern (Structural)  
+**Purpose:** To control access to the real devices and manage interactions.  
+The proxy class wraps the real device and provides additional functionality like logging.  
 
-Classes Involved: Schedule and Trigger represent deferred operations.
+**Relation to Use Case:** Ensures controlled access and adds logging for device interactions.  
 
-SOLID Principles
-The entire codebase is designed around the SOLID principles to ensure a robust and flexible architecture.
+**Classes Involved:** `DeviceProxy` provides access control and logging for the real devices.  
 
-Single Responsibility Principle: Each class has a single, well-defined purpose.
+---
 
-Open/Closed Principle: The system is open for extension but closed for modification.
+### 3. Observer Pattern (Behavioral)  
+**Purpose:** To create a one-to-many dependency between objects.  
+This pattern allows the **Smart Home Hub (Subject)** to manage a list of registered devices (Observers).  
 
-Liskov Substitution Principle: All device types can be used interchangeably through the IDevice interface.
+**Relation to Use Case:** Allows devices to be dynamically added or removed from the central hub's management list.  
 
-Interface Segregation Principle: Interfaces are lean and focused.
+**Classes Involved:**  
+* `Subject` → Manages observers.  
+* `Observer` → Interface for updates.  
+* `Device` → Implements `Observer`.  
 
-Dependency Inversion Principle: The system depends on abstractions, not concrete implementations.
+---
 
-🗂️ Classes and Their Responsibilities
-Main.java: The entry point of the application; handles all user interaction.
+### 4. Command Pattern (Implicit Behavioral)  
+**Purpose:** To encapsulate a request as an object, allowing it to be executed later or triggered by conditions.  
 
-SmartHomeHub.java: The central hub for managing devices, schedules, and triggers.
+**Relation to Use Case:** Encapsulates scheduling and trigger actions, making it easier to manage device commands.  
 
-Device.java: An abstract class defining properties and methods common to all devices.
+**Classes Involved:** `Schedule` and `Trigger` represent deferred operations.  
 
-Light.java: Concrete implementation of Device for light devices.
+---
 
-Thermostat.java: Concrete implementation of Device for thermostat devices.
+## 🧭 SOLID Principles  
 
-DoorLock.java: Concrete implementation of Device for door lock devices.
+The entire codebase is designed around the **SOLID principles** to ensure a robust and flexible architecture.  
 
-DeviceFactory.java: Factory class for creating device instances.
+* **Single Responsibility Principle**: Each class has a single, well-defined purpose.  
+* **Open/Closed Principle**: The system is open for extension but closed for modification.  
+* **Liskov Substitution Principle**: All device types can be used interchangeably through the `IDevice` interface.  
+* **Interface Segregation Principle**: Interfaces are lean and focused.  
+* **Dependency Inversion Principle**: The system depends on abstractions, not concrete implementations.  
 
-DeviceProxy.java: Proxy class that wraps around real devices to control access and provide logging.
+---
 
-Subject.java: Manages observers (devices) and notifies them of changes.
+## 🗂️ Classes and Their Responsibilities  
 
-Observer.java: Observer interface for device status updates.
+* **`Main.java`**: Entry point of the application; handles user interaction.  
+* **`SmartHomeHub.java`**: Central hub for managing devices, schedules, and triggers.  
+* **`Device.java`**: Abstract class defining properties and methods common to all devices.  
+* **`Light.java`**: Concrete implementation of `Device` for lights.  
+* **`Thermostat.java`**: Concrete implementation of `Device` for thermostats.  
+* **`DoorLock.java`**: Concrete implementation of `Device` for door locks.  
+* **`DeviceFactory.java`**: Factory class for creating device instances.  
+* **`DeviceProxy.java`**: Proxy class wrapping real devices to control access and provide logging.  
+* **`Subject.java`**: Manages observers (devices) and notifies them of changes.  
+* **`Observer.java`**: Interface for device status updates.  
+* **`Schedule.java`**: Represents scheduling information for devices.  
+* **`Trigger.java`**: Represents triggers that automate device actions based on conditions.  
 
-Schedule.java: Represents scheduling information for devices.
+---
 
-Trigger.java: Represents triggers that automate device actions based on conditions.
+## 🛠️ Tech Stack  
 
-🛠️ Tech Stack
-Programming Language: Java 17. The primary language used for implementing the Smart Home System. Java's object-oriented principles and robust ecosystem support the design patterns and architecture used in this project.
+* **Programming Language**: Java 17 – The primary language for implementing the Smart Home System.  
+* **JDK Version**: Built using **Java Development Kit (JDK) 17**.  
+* **Build & Execution**: Compiled using **javac**, executed using the **Java Runtime (java)**.  
+* **Version Control**: **Git** for version control to track changes and manage the codebase.  
 
-JDK Version: The project is developed using Java Development Kit (JDK) version 17, providing a stable and feature-rich environment.
+---
 
-Build and Execution: Standard Java Compiler (javac) is used to compile the source code, and the Java Runtime (java) executes the application.
-
-Version Control: Git is used for version control, allowing tracking of changes and management of the codebase.
 
 📞 Contact Information
 Gmail: asmithanellaikumar@gmail.com
