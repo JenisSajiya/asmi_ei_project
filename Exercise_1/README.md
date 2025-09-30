@@ -274,7 +274,7 @@ Subscribed: Basic Course + Quiz + Certification + Mentor Support | Cost: 2700
 3. Compile sources:
 
    ```bash
-   javac */src/**/*.java
+   javac filename.java
    ```
 4. Run each app using:
 
