@@ -24,6 +24,12 @@ The system supports:
 
 ---
 
+## 📊 Class Diagram
+
+[Smart Home System Class Diagram] (Asmitha_EI_project\Exercise_2\SmartHomeSystem\Class_diagram\smart_home_class_diagram.png)
+
+---
+
 ### 🛠️ Tech Stack  
 
 * **Programming Language**: Java 17. The primary language used for implementing the Smart Home System.  
